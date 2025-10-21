@@ -102,6 +102,11 @@ public class Formulario extends javax.swing.JFrame {
 
         btnLimpiar.setFont(new java.awt.Font("Cascadia Code", 1, 18)); // NOI18N
         btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
         fondoPanel.add(btnLimpiar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 470, -1, -1));
 
         btnIngresar.setFont(new java.awt.Font("Cascadia Code", 1, 18)); // NOI18N
@@ -122,27 +127,12 @@ public class Formulario extends javax.swing.JFrame {
         });
         fondoPanel.add(cboTipoPedido, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 110, 160, -1));
 
-        tituloPanel.setBackground(new java.awt.Color(201, 221, 255));
+        tituloPanel.setBackground(new java.awt.Color(255, 255, 228));
+        tituloPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setFont(new java.awt.Font("Cascadia Code", 1, 18)); // NOI18N
         jLabel1.setText("Formulario Pedidos De Viaje");
-
-        javax.swing.GroupLayout tituloPanelLayout = new javax.swing.GroupLayout(tituloPanel);
-        tituloPanel.setLayout(tituloPanelLayout);
-        tituloPanelLayout.setHorizontalGroup(
-            tituloPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(tituloPanelLayout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addComponent(jLabel1)
-                .addContainerGap(569, Short.MAX_VALUE))
-        );
-        tituloPanelLayout.setVerticalGroup(
-            tituloPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, tituloPanelLayout.createSequentialGroup()
-                .addContainerGap(33, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(25, 25, 25))
-        );
+        tituloPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, -1, -1));
 
         fondoPanel.add(tituloPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 80));
 
@@ -267,7 +257,7 @@ public class Formulario extends javax.swing.JFrame {
 
         fondoPanel.add(panelNacional, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 100, 660, 420));
 
-        getContentPane().add(fondoPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 530));
+        getContentPane().add(fondoPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 570));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -276,6 +266,20 @@ public class Formulario extends javax.swing.JFrame {
         alternarPaneles();
     }//GEN-LAST:event_cboTipoPedidoActionPerformed
 
+    public void limpiarTxT(){
+        txtArancel.setText("");
+        txtCliente.setText("");
+        txtDescuento.setText("");
+        txtFecha.setText("");
+        txtFlete.setText("");
+        txtPais.setText("");
+        txtProvincia.setText("");
+        txtSubtotal.setText("");
+        txtResultadosInternacional.setText("");
+        txtResultadosNacional.setText("");
+    }
+    
+    
     private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
         if(txtCliente.getText().isEmpty() || txtFecha.getText().isEmpty() || txtSubtotal.getText().isEmpty()){
             JOptionPane.showMessageDialog(this, "Error: No Pueden Estar Los Campos Cliente, Fecha Vacios", "Error", JOptionPane.ERROR_MESSAGE);
@@ -285,9 +289,7 @@ public class Formulario extends javax.swing.JFrame {
         String cliente = txtCliente.getText();
         String fecha = txtFecha.getText();
         double subtotal = Double.parseDouble(txtSubtotal.getText());
-        
-        
-        
+               
         String tipoPedido = (String) cboTipoPedido.getSelectedItem();
         
         if(("Nacional").equals(tipoPedido)){
@@ -316,6 +318,15 @@ public class Formulario extends javax.swing.JFrame {
             double arancelPorcentaje = Double.parseDouble(txtArancel.getText());
             double flete = Double.parseDouble(txtFlete.getText());
             
+            if(flete < 0){
+                JOptionPane.showMessageDialog(this, "Error: El Flete No Puede Ser Menor a 0", "ERROR", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            if(arancelPorcentaje < 0){
+                JOptionPane.showMessageDialog(this, "Error: El Arancel No Puede Ser Menor a 0", "ERROR", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
             
             PedidoInternacional internacional = new PedidoInternacional();
             internacional.setCliente(cliente);
@@ -332,6 +343,18 @@ public class Formulario extends javax.swing.JFrame {
             txtResultadosInternacional.append(internacional.mostrarInfo());
         }
     }//GEN-LAST:event_btnIngresarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        int seleccion = JOptionPane.showConfirmDialog(this, "Desea Limpiar Todo El Formulario?", "Informacion", JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE);
+        
+        if(seleccion == JOptionPane.YES_OPTION){
+            int confirmar = JOptionPane.showConfirmDialog(this, "Se Procedera A Limpiar El Sistema, Seleccion Si Para Continuar", "Confirmacion", JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE);
+            if(confirmar == JOptionPane.YES_OPTION){
+                limpiarTxT();
+            }
+        }
+        
+    }//GEN-LAST:event_btnLimpiarActionPerformed
 
     /**
      * @param args the command line arguments
