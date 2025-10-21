@@ -42,6 +42,7 @@ public class PedidoInternacional extends Pedido{
     }
 
     public void setPorcentajeArancel(double PorcentajeArancel) {
+        if(PorcentajeArancel < 0) this.PorcentajeArancel = 0;
         this.PorcentajeArancel = PorcentajeArancel / 100;
     }
 
